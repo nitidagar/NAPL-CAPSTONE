@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal AI Meeting Assistant</title>
+  <link rel="stylesheet" href="../utils/theme.css" />
+</head>
+<body>
+  <header class="uma-header">
+    <div class="uma-brand">
+      <img src="../../assets/icon-48.png" alt="Logo" />
+      <div>
+        <div class="uma-brand-title">Universal AI Meeting Assistant</div>
+        <div class="uma-brand-sub">Private Text-Only Side Panel</div>
+      </div>
+    </div>
+    <div class="uma-gap-sm">
+      <button id="popout-btn" class="uma-icon-btn" title="Open in separate window">Window</button>
+      <button id="theme-btn" class="uma-icon-btn" title="Toggle light/dark theme">Theme</button>
+      <button id="settings-btn" class="uma-icon-btn" title="Settings">Settings</button>
+    </div>
+  </header>
+
+  <main class="uma-container">
+    <div id="screen-share-banner" class="uma-banner uma-banner-info"></div>
+
+    <section class="uma-card">
+      <div class="uma-row" style="margin-bottom: 8px;">
+        <span id="platform-badge" class="uma-badge">Detecting...</span>
+        <div class="uma-gap-sm">
+          <span id="mode-badge" class="uma-badge">Demo</span>
+          <span id="status-badge" class="uma-badge">Ready</span>
+        </div>
+      </div>
+      <div id="meeting-reason" class="uma-muted" style="margin-bottom: 10px;"></div>
+      <div class="uma-gap-sm">
+        <button id="start-btn" class="uma-btn uma-btn-primary">Start Listening</button>
+        <button id="pause-btn" class="uma-btn">Pause</button>
+        <button id="stop-btn" class="uma-btn uma-btn-danger">Stop</button>
+      </div>
+      <div id="live-caption-box" class="uma-banner uma-banner-info uma-hidden" style="margin-top: 10px; align-items: center;">
+        <div id="live-caption-text" style="font-size: 12px; flex: 1;"></div>
+        <button id="ask-caption-btn" class="uma-btn uma-btn-sm">Ask</button>
+      </div>
+    </section>
+
+    <section id="consent-gate" class="uma-card uma-hidden" style="border-color: var(--uma-blue);">
+      <div style="font-weight: 700; margin-bottom: 6px;">Permission &amp; Participant Notice Required</div>
+      <p class="uma-muted" style="margin-top: 0;">
+        Before capturing permitted meeting captions, confirm that you have consent to assist during this meeting.
+        No raw audio is saved by default, and answers are never spoken aloud or injected into meeting chat.
+      </p>
+      <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:6px;">
+        <input type="checkbox" id="consent-captions-cb" />
+        <span>I permit the assistant to read visible meeting captions locally to detect questions.</span>
+      </label>
+      <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:10px;">
+        <input type="checkbox" id="consent-notice-cb" />
+        <span>I will inform participants where required by law or workplace policy.</span>
+      </label>
+      <button id="consent-confirm-btn" class="uma-btn uma-btn-navy">Confirm &amp; Continue</button>
+    </section>
+
+    <div id="error-banner" class="uma-banner uma-banner-danger uma-hidden"></div>
+
+    <section class="uma-card">
+      <form id="manual-form" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="uma-row">
+          <strong>Ask Manually / Caption Fallback</strong>
+          <span class="uma-muted">Text-only output</span>
+        </div>
+        <input
+          id="manual-input"
+          class="uma-input"
+          type="text"
+          placeholder="Type or paste a meeting question..."
+        />
+        <textarea
+          id="manual-context"
+          class="uma-textarea"
+          rows="2"
+          placeholder="Optional meeting context (topic, agenda, notes)..."
+        ></textarea>
+        <div class="uma-row">
+          <span class="uma-muted">Works on any platform even if captions are off.</span>
+          <button type="submit" class="uma-btn uma-btn-navy">Get Answer</button>
+        </div>
+      </form>
+    </section>
+
+    <section style="display:flex; flex-direction:column; gap:10px;">
+      <div class="uma-row">
+        <strong>Suggested Answers</strong>
+        <button id="clear-btn" class="uma-btn uma-btn-sm">Clear</button>
+      </div>
+      <div id="empty-state" class="uma-card uma-muted">
+        No questions detected yet. Start Listening on a meeting with Live Captions enabled, or type a question above.
+      </div>
+      <div id="cards-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

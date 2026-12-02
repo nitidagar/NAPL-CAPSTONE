@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome - Universal AI Meeting Assistant</title>
+  <link rel="stylesheet" href="../utils/theme.css" />
+  <style>
+    .uma-page { max-width: 780px; margin: 28px auto; padding: 0 16px; display:flex; flex-direction:column; gap:16px; }
+    .uma-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+  </style>
+</head>
+<body>
+  <header class="uma-header">
+    <div class="uma-brand">
+      <img src="../../assets/icon-48.png" alt="Logo" />
+      <div>
+        <div class="uma-brand-title">Universal AI Meeting Assistant</div>
+        <div class="uma-brand-sub">Onboarding, Privacy &amp; Setup</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="uma-page">
+    <section class="uma-card">
+      <h2 style="margin-top:0;">Welcome to your private meeting copilot</h2>
+      <p>
+        Universal AI Meeting Assistant detects questions during online meetings and displays concise,
+        <strong>text-only</strong> suggested answers inside a separate Chrome Side Panel or standalone window.
+      </p>
+      <div class="uma-grid">
+        <div class="uma-card">
+          <strong>Private by Design</strong>
+          <p class="uma-muted">Never injects UI into the meeting page, never speaks aloud, and never sends messages to meeting chat.</p>
+        </div>
+        <div class="uma-card">
+          <strong>Screen-Sharing Safe</strong>
+          <p class="uma-muted">Share only the meeting tab or window. Note: sharing your entire desktop will expose the assistant window.</p>
+        </div>
+        <div class="uma-card">
+          <strong>Transparent AI &amp; Demo</strong>
+          <p class="uma-muted">Works in Demo Mode locally right away, or connect OpenAI, Gemini, or Anthropic in Settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="uma-card">
+      <h3 style="margin-top:0;">1. Permissions &amp; Participant Notice</h3>
+      <p class="uma-muted">
+        We do not save raw audio or full transcripts by default. You can pause or stop listening at any moment.
+      </p>
+      <label style="display:flex; gap:10px; align-items:flex-start; margin-bottom:10px;">
+        <input type="checkbox" id="ob-consent-captions" />
+        <span><strong>Caption Processing Permission:</strong> Allow the assistant to read visible captions on supported meeting pages (Google Meet, Zoom Web, Teams Web) when I click Start Listening.</span>
+      </label>
+      <label style="display:flex; gap:10px; align-items:flex-start;">
+        <input type="checkbox" id="ob-consent-notice" />
+        <span><strong>Participant Notice:</strong> I understand I must inform meeting participants if required by my organization or local regulations.</span>
+      </label>
+    </section>
+
+    <section class="uma-card">
+      <h3 style="margin-top:0;">2. Initial Preferences</h3>
+      <div class="uma-grid">
+        <div>
+          <label for="ob-style"><strong>Answer Style</strong></label>
+          <select id="ob-style" class="uma-select" style="margin-top:4px;">
+            <option value="balanced">Balanced (Clear &amp; Practical)</option>
+            <option value="simple">Simple (Non-Technical)</option>
+            <option value="technical">Technical (Deep &amp; Specific)</option>
+          </select>
+        </div>
+        <div>
+          <label for="ob-length"><strong>Answer Length</strong></label>
+          <select id="ob-length" class="uma-select" style="margin-top:4px;">
+            <option value="concise">Concise (2-3 sentences)</option>
+            <option value="balanced">Balanced (Short paragraph / bullets)</option>
+            <option value="detailed">Detailed</option>
+          </select>
+        </div>
+        <div>
+          <label for="ob-theme"><strong>Theme</strong></label>
+          <select id="ob-theme" class="uma-select" style="margin-top:4px;">
+            <option value="light">Light (White &amp; Deep Navy)</option>
+            <option value="dark">Dark (Deep Navy)</option>
+            <option value="system">System Default</option>
+          </select>
+        </div>
+      </div>
+
+      <label style="display:flex; gap:10px; align-items:center; margin-top:14px;">
+        <input type="checkbox" id="ob-enabled" checked />
+        <span>Enable Universal AI Meeting Assistant now</span>
+      </label>
+    </section>
+
+    <div id="ob-error" class="uma-banner uma-banner-danger uma-hidden"></div>
+    <div id="ob-success" class="uma-banner uma-banner-info uma-hidden"></div>
+
+    <div class="uma-row">
+      <button id="ob-open-settings" class="uma-btn">Configure AI Backend in Settings</button>
+      <button id="ob-save-btn" class="uma-btn uma-btn-primary">Save &amp; Finish Setup</button>
+    </div>
+  </main>
+
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

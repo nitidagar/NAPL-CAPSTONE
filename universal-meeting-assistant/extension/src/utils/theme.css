@@ -1,0 +1,327 @@
+:root {
+  --uma-navy: #0b1528;
+  --uma-navy-soft: #13233f;
+  --uma-blue: #3b82f6;
+  --uma-blue-soft: #60a5fa;
+  --uma-blue-tint: #eff6ff;
+  --uma-bg: #f8fafc;
+  --uma-surface: #ffffff;
+  --uma-surface-2: #f1f5f9;
+  --uma-border: #e2e8f0;
+  --uma-text: #0f172a;
+  --uma-text-muted: #475569;
+  --uma-success: #16a34a;
+  --uma-success-bg: #dcfce7;
+  --uma-warn: #d97706;
+  --uma-warn-bg: #fef3c7;
+  --uma-danger: #dc2626;
+  --uma-danger-bg: #fee2e2;
+  --uma-radius: 12px;
+  --uma-radius-lg: 16px;
+  --uma-shadow: 0 2px 10px rgba(11, 21, 40, 0.06);
+}
+
+[data-theme="dark"] {
+  --uma-bg: #08101f;
+  --uma-surface: #0f1b33;
+  --uma-surface-2: #172747;
+  --uma-border: #23375e;
+  --uma-text: #f8fafc;
+  --uma-text-muted: #94a3b8;
+  --uma-blue-tint: rgba(59, 130, 246, 0.16);
+  --uma-success-bg: rgba(22, 163, 74, 0.2);
+  --uma-warn-bg: rgba(217, 119, 6, 0.2);
+  --uma-danger-bg: rgba(220, 38, 38, 0.2);
+  --uma-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--uma-bg);
+  color: var(--uma-text);
+  line-height: 1.5;
+  font-size: 13.5px;
+}
+
+.uma-header {
+  background: linear-gradient(135deg, var(--uma-navy) 0%, var(--uma-navy-soft) 100%);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.uma-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.uma-brand img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.uma-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.uma-brand-sub {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.uma-container {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.uma-card {
+  background: var(--uma-surface);
+  border: 1px solid var(--uma-border);
+  border-radius: var(--uma-radius);
+  padding: 13px 14px;
+  box-shadow: var(--uma-shadow);
+}
+
+.uma-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uma-gap-sm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.uma-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--uma-surface-2);
+  color: var(--uma-text);
+}
+
+.uma-badge-blue {
+  background: var(--uma-blue-tint);
+  color: var(--uma-blue);
+}
+
+.uma-badge-success {
+  background: var(--uma-success-bg);
+  color: var(--uma-success);
+}
+
+.uma-badge-warn {
+  background: var(--uma-warn-bg);
+  color: var(--uma-warn);
+}
+
+.uma-badge-danger {
+  background: var(--uma-danger-bg);
+  color: var(--uma-danger);
+}
+
+.uma-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.uma-dot-pulse {
+  animation: umaPulse 1.4s infinite ease-in-out;
+}
+
+@keyframes umaPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+.uma-btn {
+  appearance: none;
+  border: 1px solid var(--uma-border);
+  background: var(--uma-surface);
+  color: var(--uma-text);
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+.uma-btn:hover:not(:disabled) {
+  background: var(--uma-surface-2);
+}
+
+.uma-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.uma-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.uma-btn-primary {
+  background: var(--uma-blue);
+  border-color: var(--uma-blue);
+  color: #ffffff;
+}
+
+.uma-btn-primary:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.uma-btn-navy {
+  background: var(--uma-navy);
+  border-color: var(--uma-navy);
+  color: #ffffff;
+}
+
+.uma-btn-navy:hover:not(:disabled) {
+  background: var(--uma-navy-soft);
+}
+
+.uma-btn-danger {
+  background: var(--uma-danger-bg);
+  border-color: transparent;
+  color: var(--uma-danger);
+}
+
+.uma-btn-sm {
+  padding: 5px 9px;
+  font-size: 11.5px;
+}
+
+.uma-icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uma-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.uma-input,
+.uma-textarea,
+.uma-select {
+  width: 100%;
+  border: 1px solid var(--uma-border);
+  background: var(--uma-surface);
+  color: var(--uma-text);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.uma-input:focus,
+.uma-textarea:focus,
+.uma-select:focus {
+  outline: 2px solid var(--uma-blue-soft);
+  border-color: var(--uma-blue);
+}
+
+.uma-banner {
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uma-banner-info {
+  background: var(--uma-blue-tint);
+  color: var(--uma-text);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.uma-banner-warn {
+  background: var(--uma-warn-bg);
+  color: var(--uma-text);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.uma-banner-danger {
+  background: var(--uma-danger-bg);
+  color: var(--uma-danger);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.uma-muted {
+  color: var(--uma-text-muted);
+  font-size: 12px;
+}
+
+.uma-answer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uma-question-box {
+  background: var(--uma-surface-2);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.uma-answer-text {
+  white-space: pre-wrap;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.uma-sources {
+  border-top: 1px solid var(--uma-border);
+  padding-top: 8px;
+  font-size: 11.5px;
+}
+
+.uma-sources a {
+  color: var(--uma-blue);
+  text-decoration: none;
+}
+
+.uma-sources a:hover {
+  text-decoration: underline;
+}
+
+.uma-hidden {
+  display: none !important;
+}

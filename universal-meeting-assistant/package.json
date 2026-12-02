@@ -1,0 +1,14 @@
+{
+  "name": "universal-meeting-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal AI Meeting Assistant - Chrome Extension (MV3) + Go Backend + Local Dev Server",
+  "type": "module",
+  "scripts": {
+    "dev:backend": "node scripts/local-backend.mjs",
+    "test": "node --test extension/tests/*.test.mjs scripts/tests/*.test.mjs",
+    "test:extension": "node --test extension/tests/*.test.mjs",
+    "test:backend-local": "node --test scripts/tests/*.test.mjs",
+    "generate:icons": "node scripts/generate-icons.mjs"
+  }
+}

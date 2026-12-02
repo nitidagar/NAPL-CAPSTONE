@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Universal AI Meeting Assistant</title>
+  <link rel="stylesheet" href="../utils/theme.css" />
+  <style>
+    body { width: 340px; min-height: 320px; }
+  </style>
+</head>
+<body>
+  <header class="uma-header">
+    <div class="uma-brand">
+      <img src="../../assets/icon-48.png" alt="Logo" />
+      <div>
+        <div class="uma-brand-title">Universal AI Meeting Assistant</div>
+        <div class="uma-brand-sub">Private Meeting Copilot</div>
+      </div>
+    </div>
+    <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+      <input type="checkbox" id="enable-toggle" />
+      <span id="enable-label">Enabled</span>
+    </label>
+  </header>
+
+  <main class="uma-container">
+    <section class="uma-card">
+      <div class="uma-row" style="margin-bottom:6px;">
+        <span id="platform-badge" class="uma-badge">Detecting...</span>
+        <span id="status-badge" class="uma-badge">Ready</span>
+      </div>
+      <div id="meeting-reason" class="uma-muted">Checking active browser tab...</div>
+    </section>
+
+    <section class="uma-card" style="display:flex; flex-direction:column; gap:8px;">
+      <button id="open-sidepanel-btn" class="uma-btn uma-btn-primary">
+        Open Assistant Side Panel
+      </button>
+      <button id="open-window-btn" class="uma-btn uma-btn-navy">
+        Open Separate Assistant Window
+      </button>
+      <div class="uma-row">
+        <button id="open-onboarding-btn" class="uma-btn uma-btn-sm" style="flex:1;">
+          Onboarding &amp; Consent
+        </button>
+        <button id="open-settings-btn" class="uma-btn uma-btn-sm" style="flex:1;">
+          Settings
+        </button>
+      </div>
+    </section>
+
+    <div class="uma-banner uma-banner-info" id="share-tip"></div>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
